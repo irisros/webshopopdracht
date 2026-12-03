@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 
-class Customers(BaseModel):
+class Customer(BaseModel):
     name: str
     email: str
-    leeftijd: str
+    age: int
     address: str

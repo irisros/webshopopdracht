@@ -1,11 +1,11 @@
 
-from Customers.models import Customers
+from Customers.models import Customer
 
 customers = {
-    1: Customers(
+    1: Customer(
         name = "Link",
         email = "link@link.com",
         age = 18,
-        adress = "Hyrule 8"
+        address = "Hyrule 8"
     )
 }
