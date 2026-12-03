@@ -8,16 +8,16 @@ router = APIRouter(prefix= "/invoices")
 def get_invoices():
     return invoices
 
-@router.get("{invoice_id}")
+@router.get("/{invoice_id}")
 def get_invoice(invoice_id: int):
     return invoices.get(invoice_id, {"error": "invoice not found"})
 
-@router.post("{invoice_id}")
+@router.post("/{invoice_id}")
 def create_invoice(invoice_id: int, invoice: Invoice):
     invoices[invoice_id] = invoice
     return {"message": "Invoice added", "invoice": invoice}
 
-@router.put("{invoice_id}")
+@router.put("/{invoice_id}")
 def update_invoice(invoice_id: int, invoice: Invoice):
     if invoice_id not in invoices:
         return {"error": "Invoice not found"}
@@ -25,7 +25,7 @@ def update_invoice(invoice_id: int, invoice: Invoice):
     invoices[invoice_id] = invoice
     return {"message": "invoice updated", "invoice": invoice}
 
-@router.delete("{invoice_id}")
+@router.delete("/{invoice_id}")
 def delete_invoice(invoice_id: int):
     if invoice_id not in invoices:
         return {"error": "invoice not found"}
