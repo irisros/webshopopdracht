@@ -1,9 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, APIRouter
 from Customers.models import Customer
 from Customers.datastore import customers
-from fastapi import APIRouter
 
-router = APIRouter(prefix="/customers")
+router = APIRouter()
 
 @router.get("/customers")
 def get_customers():
