@@ -1,4 +1,6 @@
 from pydantic import BaseModel
 
-class Invoices(BaseModel):
-    InvoiceID: int
+class Invoice(BaseModel):
+    order_id: int
+    amount: float
+    paid: bool
