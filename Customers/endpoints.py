@@ -1,38 +1,35 @@
 from fastapi import FastAPI
-from Customers.models import Customers
-from main import app
+from Customers.models import Customer
+from Customers.datastore import customers
+from fastapi import APIRouter
 
-@app.get("/customers")
-def get_items():
-    return Customers
+router = APIRouter(prefix="/customers")
 
-@app.get("/items/{item_id}")
-def get_item(item_id: int):
-    return items.get(item_id, {"error": "Item not found"})
+@router.get("/customers")
+def get_customers():
+    return customers
 
+@router.get("/customers/{customer_id}")
+def get_customer(customer_id: int):
+    return customers.get(customer_id, {"error": "Customer not found"})
 
-# Nieuw item toevoegen
-@app.post("/items/{item_id}")
-def create_item(item_id: int, item: Item):
-    items[item_id] = item
-    return {"message": "Item added", "item": item}
+@router.post("/customers/{customer_id}")
+def create_customer(customer_id: int, customer: Customer):
+    customers[customer_id] = customer
+    return {"message": "Customer added", "customer": customer}
 
-
-# Bestaand item aanpassen
-@app.put("/items/{item_id}")
-def update_item(item_id: int, item: Item):
-    if item_id not in items:
+@router.put("/customers/{customer_id}")
+def update_customer(customer_id: int, customer: Customer):
+    if customer_id not in customers:
         return {"error": "Item not found"}
 
-    items[item_id] = item
-    return {"message": "Item updated", "item": item}
+    customers[customer_id] = customer
+    return {"message": "Customer updated", "customer": customer}
 
+@router.delete("/customers/{customer_id}")
+def delete_customer(customer_id: int):
+    if customer_id not in customers:
+        return {"error": "Customer not found"}
 
-# Item verwijderen
-@app.delete("/items/{item_id}")
-def delete_item(item_id: int):
-    if item_id not in items:
-        return {"error": "Item not found"}
-
-    del items[item_id]
-    return {"message": "Item deleted"}
+    del customers[customer_id]
+    return {"message": "customer deleted"}
