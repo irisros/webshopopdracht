@@ -1,4 +1,7 @@
 from pydantic import BaseModel
 
-class Orders(BaseModel):
-    OrderID: int
+class Order(BaseModel):
+    customer_id: int
+    total_amount: float
+    status: str
+    created_at: str
