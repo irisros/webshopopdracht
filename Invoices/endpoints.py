@@ -1,34 +1,34 @@
 from fastapi import FastAPI, APIRouter
-from Customers.models import Customer
-from Customers.datastore import customers
+from Invoices.models import Invoice
+from Invoices.datastore import invoices
 
-router = APIRouter()
+router = APIRouter(prefix= "/invoices")
 
-@router.get("/customers")
-def get_customers():
-    return customers
+@router.get("")
+def get_invoices():
+    return invoices
 
-@router.get("/customers/{customer_id}")
-def get_customer(customer_id: int):
-    return customers.get(customer_id, {"error": "Customer not found"})
+@router.get("{invoice_id}")
+def get_invoice(invoice_id: int):
+    return invoices.get(invoice_id, {"error": "invoice not found"})
 
-@router.post("/customers/{customer_id}")
-def create_customer(customer_id: int, customer: Customer):
-    customers[customer_id] = customer
-    return {"message": "Customer added", "customer": customer}
+@router.post("{invoice_id}")
+def create_invoice(invoice_id: int, invoice: Invoice):
+    invoices[invoice_id] = invoice
+    return {"message": "Invoice added", "invoice": invoice}
 
-@router.put("/customers/{customer_id}")
-def update_customer(customer_id: int, customer: Customer):
-    if customer_id not in customers:
-        return {"error": "Item not found"}
+@router.put("{invoice_id}")
+def update_invoice(invoice_id: int, invoice: Invoice):
+    if invoice_id not in invoices:
+        return {"error": "Invoice not found"}
 
-    customers[customer_id] = customer
-    return {"message": "Customer updated", "customer": customer}
+    invoices[invoice_id] = invoice
+    return {"message": "invoice updated", "invoice": invoice}
 
-@router.delete("/customers/{customer_id}")
-def delete_customer(customer_id: int):
-    if customer_id not in customers:
-        return {"error": "Customer not found"}
+@router.delete("{invoice_id}")
+def delete_invoice(invoice_id: int):
+    if invoice_id not in invoices:
+        return {"error": "invoice not found"}
 
-    del customers[customer_id]
-    return {"message": "customer deleted"}
+    del invoices[invoice_id]
+    return {"message": "invoice deleted"}
